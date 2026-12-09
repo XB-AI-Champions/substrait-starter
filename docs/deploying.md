@@ -64,7 +64,7 @@ Don't set this up unless asked — pushing is enough.
 | Message | Cause | Fix |
 |---|---|---|
 | "uncommitted changes ... scaffold_version stamp" | The deploy stamped `substrait.yaml` itself, before checking the tree was clean | Commit and push it, deploy again. Expected once after any tooling update. |
-| "uncommitted changes" after linking | `SUBSTRAIT-CONTRACT.md` / `.gitignore` were just written | Commit and push, deploy again |
+| "uncommitted changes" after linking, or after a deploy that updated the contract | Linking wrote `SUBSTRAIT-CONTRACT.md` / `.gitignore`, or the last deploy refreshed `SUBSTRAIT-CONTRACT.md` after Substrait changed its contract text (this happens after the deploy's check, so that deploy still went through) | Commit and push, deploy again |
 | "deploys from branch 'X' but you're on 'Y'" | Branch name must match exactly | `git branch -M X` or `git checkout X` |
 | "local HEAD doesn't match the pushed tip" | Unpushed commits | `git push`, deploy again |
 | "isn't a git checkout" | Wrong folder | Run from the repo root |
